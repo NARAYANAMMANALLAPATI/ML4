@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Charts</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('static/image1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-top: 40px;
+        }
+
+        .chart-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chart-grid img {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crop Prediction Data Visualizations</h1>
+
+    <h2>1. Boxplots to Detect Outliers (Before)</h2>
+    <div class="chart-grid">
+        {% for img in charts['box_before'] %}
+            <img src="{{ url_for('static', filename='charts/' + img) }}" alt="Before Boxplot">
+        {% endfor %}
+    </div>
+
+    <h2>2. Boxplots to Detect Outliers (After)</h2>
+    <div class="chart-grid">
+        {% for img in charts['box_after'] %}
+            <img src="{{ url_for('static', filename='charts/' + img) }}" alt="After Boxplot">
+        {% endfor %}
+    </div>
+
+    <h2>3. Feature Correlation Heatmap</h2>
+    <img src="{{ url_for('static', filename='charts/' + charts['correlation']) }}" alt="Correlation Heatmap">
+
+    <h2>4. Crop Type Distribution</h2>
+    <img src="{{ url_for('static', filename='charts/' + charts['distribution']) }}" alt="Crop Distribution">
+
+    <h2>5. Crop Distribution (Pie Chart)</h2>
+    <img src="{{ url_for('static', filename='charts/' + charts['pie']) }}" alt="Crop Pie Chart">
+</body>
+</html>

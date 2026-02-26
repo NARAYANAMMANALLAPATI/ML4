@@ -1,0 +1,136 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    /* Full-page background (can be image or video) */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Use this for image background */
+    body {
+      background: url('static/image1.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Use this for video background */
+    /*
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: -1;
+      background: rgba(0,0,0,0.5);
+    }
+
+    video#bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    */
+
+    .form-container {
+      background-color: rgba(0, 0, 0, 0.9);
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 12px;
+      margin: 100px auto;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .form-container form {
+      color: #ffffff;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 20px;
+      border: 1px solid #ffffff;
+      border-radius: 6px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Uncomment this section for a video background -->
+<!--
+<video autoplay muted loop id="bgVideo">
+  <source src="your-video.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+-->
+
+<div class="form-container">
+  <h2>Register</h2>
+
+  <!-- Flash Message Section -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color: red;">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    Username: <input type="text" name="username" required><br>
+    Password: <input type="password" name="password" required><br>
+    Confirm Password: <input type="password" name="confirm_password" required><br>
+    <input type="submit" value="Register">
+  </form>
+  <a href="/login">Already have an account? Login</a>
+</div>
+
+
+
+</body>
+</html>

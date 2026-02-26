@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crop Recommendation System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('static/image5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: rgb(125, 245, 239);
+      overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6); /* Dark overlay for better text contrast */
+      min-height: 100vh;
+      padding: 40px;
+      display: flex;
+      align-items: center; /* Center content vertically */
+      justify-content: center; /* Center content horizontally */
+    }
+
+    .container {
+      max-width: 900px; /* Slightly wider for better layout */
+      margin: auto;
+      padding: 50px;
+      background: rgb(106, 182, 169); /* Slightly more opaque background */
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(8px); /* Glassmorphism effect */
+      border: 1px solid rgb(189, 248, 183); /* Subtle border */
+      animation: fadeIn 1s ease-in-out; /* Fade-in animation */
+    }
+
+    /* Fade-in animation for the container */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 42px; /* Slightly larger for emphasis */
+      margin-bottom: 25px;
+      color: #000000;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Subtle glow effect */
+      letter-spacing: 1px; /* Better readability */
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.8; /* Improved readability */
+      margin-bottom: 30px;
+      color: #000000; /* Softer white for better contrast */
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+    }
+
+    .btn {
+      padding: 14px 35px; /* Slightly larger buttons */
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 50px; /* More rounded buttons */
+      background: #ffffff;
+      color: #000;
+      font-weight: 600; /* Bolder text */
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease; /* Smooth hover transition */
+      box-shadow: 0 5px 15px rgb(255, 255, 255); /* Button glow */
+    }
+
+    .btn:hover {
+      background: #000000;
+      color: #fff;
+      transform: translateY(-3px); /* Lift effect on hover */
+      box-shadow: 0 8px 20px rgb(255, 255, 255); /* Enhanced glow on hover */
+    }
+
+    /* Responsive design for smaller screens */
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px;
+        max-width: 90%; /* More flexible width */
+      }
+
+      h1 {
+        font-size: 32px; /* Smaller heading */
+      }
+
+      p {
+        font-size: 16px; /* Smaller text */
+      }
+
+      .btn {
+        padding: 12px 25px;
+        font-size: 14px;
+      }
+    }
+
+    /* Add a subtle hover effect for the container */
+    .container:hover {
+      background: rgb(190, 255, 194); /* Slightly brighter on hover */
+      transition: background 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1>Crop Recommendation System</h1>
+      <p>
+        Efficient agricultural planning is essential for ensuring global food security amid increasing population pressures and limited cultivable land. 
+        This study introduces a crop recommendation system that leverages machine learning techniques to analyze diverse parameters, including physical and chemical soil properties and environmental factors. 
+        The model is trained using the Random Forest Classifier, which achieved an accuracy of 99% on the test dataset. The system supports the recommendation of 22 crops, ranging from cereals and legumes to fruits and commercial crops. 
+        By employing a data-driven approach, the model assists farmers in selecting the most suitable crop based on current conditions, thereby promoting sustainable agricultural practices and maximizing yield. 
+        This work contributes to the advancement of intelligent agriculture and sets a foundation for future expansions such as seasonal crop rotation and precision farming solutions.
+      </p>
+      <div>
+        <a class="btn" href="{{ url_for('register') }}">Register</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
